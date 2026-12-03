@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Suhas BV Portfolio</title>
+<meta name="description" content="Suhas BV — product marketer. Case studies: BibEvents registration platform and BibEvents Consistency Challenge.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE  everyday-professional: a runner who markets, confident and specific
+   IDEA   a race bib and results board: big numbers, safety pins, start-line colours
+   PICTURE a large race bib in the hero carrying the headline number; a split bar for Siddaganga; WhatsApp chat mock; flywheel loop
+   COLOUR white / near-black ink, bib yellow #ffd23f as full-width fields, track red #e63a1f accent
+   TYPE   Barlow Condensed 800 (race-number lettering) + Inter
+   LAYOUT laptop: title + figures left, bib right inside a yellow band; phone: title, bib, figures stacked */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101114);--ink:light-dark(#121214,#f2f2ef);--mute:light-dark(#55565c,#a9aab0);--line:light-dark(#e3e3e0,#2a2b30);--y:#ffd23f;--yd:light-dark(#ffd23f,#2b2510);--r:#e63a1f;--panel:light-dark(#f6f6f3,#18191d);--wa:light-dark(#e7f6e9,#13261a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.num{font-family:"Barlow Condensed",Impact,sans-serif;letter-spacing:-.01em;line-height:1.05;margin:0}
+h1{font-size:clamp(40px,6vw,64px);font-weight:800;text-wrap:balance}
+h2{font-size:clamp(34px,4.4vw,48px);font-weight:800;text-wrap:balance}
+h3{font-size:26px;font-weight:600;margin-top:36px}
+p{margin:10px 0;max-width:68ch}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(36px,5vw,72px) max(5vw,16px)}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:12px max(5vw,16px)}
+nav .wrap{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center}
+nav b{font:800 24px "Barlow Condensed",sans-serif;margin-right:auto}
+nav a{text-decoration:none;font-weight:500;font-size:15px;padding:6px 0}
+nav a:hover{color:var(--r)}
+.hero{background:var(--y);color:#121214}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:48px;align-items:center}
+.lede{font-size:18px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5em,1fr));gap:18px;margin-top:28px;border-top:2px solid #121214;padding-top:18px}
+.figs .num{font-size:clamp(34px,4vw,44px);font-weight:800;white-space:nowrap}
+.figs span{display:block;font-size:14px;line-height:1.35}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:8px;background:#121214;color:#fff;text-decoration:none;font-weight:600}
+.btn.alt{background:transparent;color:#121214;border:2px solid #121214}
+.bib{position:relative;background:#fff;color:#121214;border-radius:14px;padding:22px 24px 26px;box-shadow:0 2px 0 #121214,0 18px 30px -18px rgba(0,0,0,.45);transform:rotate(-2deg);max-width:470px;justify-self:center;width:100%}
+.bib:before,.bib:after{content:"";position:absolute;top:14px;width:16px;height:16px;border-radius:50%;background:var(--y);box-shadow:inset 0 0 0 3px #c9ccd2}
+.bib:before{left:14px}.bib:after{right:14px}
+.bib .top{display:flex;justify-content:space-between;font-weight:600;font-size:14px;padding:0 22px}
+.bib .stripe{background:var(--r);color:#fff;margin:14px -24px 0;padding:6px 24px;font:600 18px "Barlow Condensed",sans-serif;letter-spacing:.02em}
+.bib .big{font:800 clamp(80px,13vw,140px)/.9 "Barlow Condensed",sans-serif;text-align:center;margin-top:16px;white-space:nowrap}
+.bib .cap{text-align:center;font-weight:600;font-size:15px}
+.bib .tear{display:flex;justify-content:space-between;border-top:2px dashed #c9ccd2;margin-top:18px;padding-top:12px;font-size:13px;color:#55565c}
+.kicker{color:var(--r);font-weight:600;font-size:15px;margin-bottom:8px}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:22px}
+.pain{display:grid;gap:14px;margin-top:18px}
+.pain div{border-left:4px solid var(--r);padding:4px 0 4px 14px}
+.pain b{display:block;font-size:17px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600}
+td.c{text-align:center;white-space:nowrap}
+.yes{color:#0f8a3c;font-weight:700}.no{color:var(--mute)}
+tr.us td{background:var(--yd);font-weight:600}
+blockquote{margin:24px 0;font:800 clamp(28px,3.6vw,40px)/1.1 "Barlow Condensed",sans-serif;border-left:6px solid var(--y);padding-left:18px;max-width:30ch}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:18px}
+.three .panel b{display:block;font-size:17px;margin-bottom:4px}
+.highlight{background:#121214;color:#f2f2ef}
+.highlight .kicker{color:var(--y)}
+.split{display:flex;height:64px;border-radius:8px;overflow:hidden;margin:26px 0 10px}
+.split div{display:flex;align-items:center;padding:0 12px;font-weight:600;font-size:14px;white-space:nowrap;overflow:hidden}
+.legend{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:14px;color:#c9cad0}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:18px;margin-top:28px}
+.stats .num{font-size:clamp(38px,5vw,56px);font-weight:800;white-space:nowrap}
+.stats span{display:block;font-size:14px;color:inherit;opacity:.8}
+.video{display:flex;gap:16px;align-items:center;margin-top:28px;padding:16px;border:1px solid #3a3b40;border-radius:12px;text-decoration:none;max-width:520px}
+.video:hover{border-color:var(--y)}
+.play{flex:none;width:52px;height:52px;border-radius:50%;background:var(--r);display:grid;place-items:center}
+.play:after{content:"";border-left:16px solid #fff;border-top:10px solid transparent;border-bottom:10px solid transparent;margin-left:4px}
+.flowlist{display:grid;gap:12px;margin:18px 0 0;padding:0;list-style:none}
+.flowlist li{padding:12px 14px;background:var(--panel);border:1px solid var(--line);border-radius:10px}
+.flowlist b{margin-right:4px}
+.phone{background:var(--wa);border:1px solid var(--line);border-radius:22px;padding:18px 14px;max-width:380px;justify-self:center;width:100%}
+.phone .hd{font-weight:600;font-size:14px;padding:0 4px 12px;border-bottom:1px solid var(--line);margin-bottom:12px}
+.msg{background:var(--bg);border-radius:4px 12px 12px 12px;padding:10px 12px;margin:0 30px 10px 0;font-size:14px;line-height:1.45;box-shadow:0 1px 0 var(--line)}
+.msg .t{display:block;text-align:right;font-size:12px;color:var(--mute)}
+.note{font-size:13px;color:var(--mute);margin-top:6px}
+.price{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:16px}
+.price div{border:2px solid var(--ink);border-radius:12px;padding:14px;text-align:center}
+.price .num{font-size:40px;font-weight:800;display:block}
+.price span{font-size:14px}
+.loop{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:22px;counter-reset:s}
+.loop div{position:relative;background:var(--y);color:#121214;border-radius:12px;padding:16px;font-weight:500}
+.loop div b{display:block;font:800 22px "Barlow Condensed",sans-serif}
+.loop div:not(:last-child):after{content:"→";position:absolute;right:-13px;top:50%;transform:translateY(-50%);font-weight:700;color:var(--ink)}
+.loop+p{margin-top:14px}
+.origin{border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+footer{background:#121214;color:#f2f2ef}
+footer .wrap{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:end}
+footer a{text-decoration:none;border-bottom:1px solid #666}
+@media(max-width:860px){.hero .wrap,.grid2{grid-template-columns:minmax(0,1fr)}.three{grid-template-columns:minmax(0,1fr)}.loop{grid-template-columns:repeat(2,minmax(0,1fr))}.loop div:nth-child(2):after{display:none}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:8px 6px}.price{grid-template-columns:minmax(0,1fr)}.loop{grid-template-columns:minmax(0,1fr)}.loop div:after{display:none}.bib{transform:none}.split div{font-size:12px;padding:0 6px}nav a{font-size:14px}}
+@media(prefers-reduced-motion:no-preference){.bib{transition:transform .4s}.bib:hover{transform:rotate(0)}}
+details.more{margin-top:24px}
+details.more>summary{list-style:none;display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 18px;border-radius:8px;border:2px solid currentColor;font-weight:600;cursor:pointer;user-select:none}
+details.more>summary::-webkit-details-marker{display:none}
+details.more>summary:after{content:"+";font-size:20px;line-height:1}
+details.more[open]>summary:after{content:"−"}
+details.more>summary .h{display:none}
+details.more[open]>summary .s{display:none}
+details.more[open]>summary .h{display:inline}
+details.more>summary:hover{color:var(--r)}
+details.more>summary:focus-visible,.btn:focus-visible{outline:3px solid var(--r);outline-offset:2px}
+.body{border-top:1px solid var(--line);margin-top:22px;padding-top:6px}
+.sum{font-size:18px;max-width:62ch}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:22px}
+.row details.more{margin-top:0}
+.btn.out{background:transparent;color:var(--ink);border:2px solid var(--ink)}
+.case .stats{margin-top:22px}
+.tests{display:grid;grid-template-columns:repeat(auto-fit,minmax(13em,1fr));gap:14px;margin-top:22px}
+.tests .video{margin-top:0;max-width:none;border-color:var(--line)}
+.tests .video:hover{border-color:var(--r)}
+@media(prefers-reduced-motion:no-preference){details.more[open] .body{animation:in .3s ease-out}}
+@media(prefers-reduced-motion:no-preference){.case .body:not([hidden]){animation:in .3s ease-out}}
+@keyframes in{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.cover{aspect-ratio:12/5;border-radius:14px;overflow:hidden;margin:24px 0;box-shadow:0 0 0 1px var(--line)}
+.cover svg{display:block;width:100%;height:100%}
+.bars{display:grid;gap:6px;margin-top:12px}
+.br{display:grid;grid-template-columns:4em minmax(0,1fr) 5.5em;gap:10px;align-items:center;font-size:14px}
+.br div{height:14px;background:var(--line);border-radius:7px;overflow:hidden}
+.br i{display:block;height:100%;background:var(--r);border-radius:7px}
+.br:first-child i,.br:last-child i{background:var(--ink)}
+.br b{text-align:right;white-space:nowrap;font-weight:600}
+.tl{display:flex;flex-wrap:wrap;gap:6px 16px;font-weight:600;font-size:14px}
+.tl span:last-child{color:var(--r)}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><b>Suhas BV</b><a href="#bibevents">BibEvents</a><a href="#challenge">Consistency Challenge</a><a href="#testimonials">Testimonials</a><a href="#ads">Digital marketing</a><a href="#contact">Contact</a></div></nav>
+
+<header class="band hero"><div class="wrap">
+ <div>
+  <h1>Product marketer who builds, launches and grows products</h1>
+  <p class="lede">Engineer turned marketer (Intel, Samsung). Co-founder of BibEvents, where I took two products from customer research to paying customers. 4+ years in growth and performance marketing.</p>
+  <div class="figs">
+   <div><div class="num">10,000+</div><span>registrations processed</span></div>
+   <div><div class="num">20+</div><span>event organisers onboarded</span></div>
+   <div><div class="num">₹4L+</div><span>ad spend managed for events</span></div>
+   <div><div class="num">300+</div><span>paying challenge users</span></div>
+  </div>
+  <div class="btns"><a class="btn" href="#bibevents">See my work</a><a class="btn alt" href="#contact">Get in touch</a></div>
+ </div>
+ <div class="bib" aria-label="Race bib showing the Siddaganga Half Marathon result: 6x registrations in 20 days">
+  <div class="top"><span>BibEvents</span><span>Siddaganga Half Marathon</span></div>
+  <div class="stripe">Best result</div>
+  <div class="big">6×</div>
+  <div class="cap">registrations in 20 days · 500 → 3,000</div>
+  <div class="tear"><span>~₹75 per registration</span><span>Meta Ads</span></div>
+ </div>
+</div></header>
+
+<section class="band origin"><div class="wrap">
+ <div class="kicker">How it started</div>
+ <h2>A runner who needed accountability, and an organiser who saw the gaps</h2>
+ <p class="sum">Two products, each born from a problem I lived first-hand.</p>
+ <details class="more"><summary><span class="s">See details</span><span class="h">Hide details</span></summary><div class="body grid2">
+  <p>I've been running on and off for six years. Some years I ran marathons; others I barely touched 1,000 km. What I always wanted was an accountability partner who would remind me to work out on the days I hadn't. In December 2025 I built that: <b>BibEvents Consistency Challenge</b>, now in its second version.</p>
+  <p>Separately, while helping organise the Tumakuru Half Marathon, I saw first-hand what organisers struggle with. Using my digital marketing experience, we ran Meta Ads that filled a few small events. That led to the <b>BibEvents registration platform</b>, with marketing services built in, launched in June 2026.</p>
+ </div></details>
+</div></section>
+
+<section class="band case" id="bibevents"><div class="wrap">
+ <div class="kicker">Case study 1 · B2B2C · Launched June 2026</div>
+ <h2>BibEvents: a registration platform that also fills your event</h2>
+<div class="cover"><svg viewBox="0 0 1200 500" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Illustration: a custom event registration page beside a rising registrations chart">
+<rect width="1200" height="500" fill="#ffd23f"/>
+<circle cx="1080" cy="60" r="150" fill="#ffe27a"/>
+<rect x="104" y="84" width="560" height="372" rx="18" fill="#121214"/>
+<rect x="90" y="70" width="560" height="372" rx="18" fill="#ffffff"/>
+<circle cx="118" cy="96" r="7" fill="#e63a1f"/><circle cx="140" cy="96" r="7" fill="#ffd23f"/><circle cx="162" cy="96" r="7" fill="#c9ccd2"/>
+<rect x="90" y="120" width="560" height="130" fill="#e63a1f"/>
+<path transform="translate(0 25)" d="M130 220 C190 150 250 240 320 180 S450 150 520 200 S600 170 620 150" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-dasharray="2 14"/>
+<circle cx="130" cy="245" r="10" fill="#fff"/><circle cx="620" cy="175" r="10" fill="#ffd23f" stroke="#fff" stroke-width="4"/>
+<text x="120" y="168" font-family="Barlow Condensed, Impact, sans-serif" font-weight="800" font-size="40" fill="#fff">Half Marathon 2026</text>
+<rect x="120" y="276" width="78" height="34" rx="17" fill="#121214"/><text x="159" y="299" font-family="Barlow Condensed, Impact, sans-serif" font-weight="600" font-size="20" fill="#fff" text-anchor="middle">21K</text>
+<rect x="208" y="276" width="78" height="34" rx="17" fill="#f1f1ee"/><text x="247" y="299" font-family="Barlow Condensed, Impact, sans-serif" font-weight="600" font-size="20" fill="#121214" text-anchor="middle">10K</text>
+<rect x="296" y="276" width="78" height="34" rx="17" fill="#f1f1ee"/><text x="335" y="299" font-family="Barlow Condensed, Impact, sans-serif" font-weight="600" font-size="20" fill="#121214" text-anchor="middle">5K</text>
+<rect x="120" y="330" width="300" height="12" rx="6" fill="#e3e3e0"/><rect x="120" y="354" width="220" height="12" rx="6" fill="#e3e3e0"/>
+<rect x="440" y="370" width="180" height="50" rx="10" fill="#121214"/><text x="530" y="403" font-family="Barlow Condensed, Impact, sans-serif" font-weight="800" font-size="26" fill="#ffd23f" text-anchor="middle">Register now</text>
+<rect x="730" y="370" width="48" height="60" rx="4" fill="#121214"/><rect x="730" y="370" width="10" height="60" rx="3" fill="#3a3b40"/><rect x="796" y="335" width="48" height="95" rx="4" fill="#121214"/><rect x="796" y="335" width="10" height="95" rx="3" fill="#3a3b40"/><rect x="862" y="290" width="48" height="140" rx="4" fill="#121214"/><rect x="862" y="290" width="10" height="140" rx="3" fill="#3a3b40"/><rect x="928" y="230" width="48" height="200" rx="4" fill="#121214"/><rect x="928" y="230" width="10" height="200" rx="3" fill="#3a3b40"/><rect x="994" y="160" width="48" height="270" rx="4" fill="#121214"/><rect x="994" y="160" width="10" height="270" rx="3" fill="#3a3b40"/><rect x="1060" y="90" width="48" height="340" rx="4" fill="#121214"/><rect x="1060" y="90" width="10" height="340" rx="3" fill="#3a3b40"/>
+<rect x="710" y="430" width="420" height="4" fill="#121214"/>
+<path d="M745 345 L1080 60" stroke="#e63a1f" stroke-width="8" stroke-linecap="round"/>
+<path d="M1050 58 L1086 54 L1078 90" fill="none" stroke="#e63a1f" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="730" y="470" font-family="Barlow Condensed, Impact, sans-serif" font-weight="600" font-size="24" fill="#121214">Registrations</text>
+</svg></div>
+ <p class="sum">Organisers told me their real problem wasn't collecting registrations, it was getting them. So I positioned BibEvents as a growth partner: a custom event page plus Meta Ads and influencer marketing, run for them.</p>
+ <div class="stats">
+  <div><div class="num">20+</div><span>organisers</span></div>
+  <div><div class="num">10,000+</div><span>registrations processed</span></div>
+  <div><div class="num">₹4L+</div><span>ad spend managed</span></div>
+  <div><div class="num">~₹114</div><span>average cost per registration</span></div>
+ </div>
+ <div class="row">
+  <a class="btn" href="https://bibevents.com/" target="_blank" rel="noopener">Visit bibevents.com ↗</a>
+  <details class="more"><summary><span class="s">See details</span><span class="h">Hide details</span></summary></details>
+ </div>
+ <div class="body" hidden data-for="bib">
+  <div class="grid2">
+   <div>
+    <h3>The problem</h3>
+    <p>I spoke with 100+ event organisers. The same three problems kept coming up:</p>
+    <div class="pain">
+     <div><b>"Our events aren't getting registrations."</b>Organisers could put on a great race but struggled to fill it.</div>
+     <div><b>"We can't reach enough people."</b>Promotion stopped at their existing WhatsApp groups and followers.</div>
+     <div><b>"Every registration page looks the same."</b>Platforms offered generic templates with no way to show what made an event special.</div>
+    </div>
+   </div>
+   <div class="panel" style="margin-top:36px">
+    <h3 style="margin-top:0">Who we served</h3>
+    <p>Small and mid-size running events in tier-1 and tier-2 cities across Karnataka, many run by first-time organisers. Events ranged from <b>100 to 3,000</b> participants.</p>
+    <h3 style="margin-top:22px">The gap</h3>
+    <p>Existing platforms treated organisers as a checkout problem. They collected payments but did nothing to help an event grow.</p>
+   </div>
+  </div>
+
+  <h3>Competitive landscape</h3>
+  <div class="scroll"><table>
+   <thead><tr><th></th><th class="c">Custom event page</th><th class="c">Online payments</th><th class="c">Ads run for you</th><th class="c">Influencer marketing</th></tr></thead>
+   <tbody>
+    <tr><td>Townscript, BookMyShow, India Running</td><td class="c no">Template</td><td class="c yes">✓</td><td class="c no">✗</td><td class="c no">✗</td></tr>
+    <tr><td>Google Forms</td><td class="c no">✗</td><td class="c no">✗</td><td class="c no">✗</td><td class="c no">✗</td></tr>
+    <tr class="us"><td>BibEvents</td><td class="c yes">✓</td><td class="c yes">✓</td><td class="c yes">✓</td><td class="c yes">✓</td></tr>
+   </tbody>
+  </table></div>
+
+  <h3>Positioning</h3>
+  <blockquote>"We help event organisers reach their registration targets."</blockquote>
+
+  <div class="grid2">
+   <div>
+    <h3>Go-to-market</h3>
+    <ul class="flowlist">
+     <li><b>Community-led:</b> networking at running events and stalls at race expos</li>
+     <li><b>Direct outreach:</b> cold calls to organisers of upcoming events</li>
+     <li><b>Referrals:</b> happy organisers introducing us to their network</li>
+     <li><b>Free first campaign:</b> the first ₹5,000 of ad management at no cost</li>
+    </ul>
+   </div>
+   <div>
+    <h3>What won customers: a specific promise, kept</h3>
+    <p>The free campaign wasn't what closed deals. An honest, specific expectation was: <b>₹5,000 in ad spend will bring 35–50 registrations.</b> When campaigns landed in that range, organisers had proof from their own event, and most became paying clients.</p>
+    <h3>Pricing</h3>
+    <div class="scroll"><table><tbody>
+     <tr><td>Registration platform</td><td style="text-align:right;white-space:nowrap"><b>₹20</b> per registration</td></tr>
+     <tr><td>Ad management</td><td style="text-align:right;white-space:nowrap"><b>20%</b> of ad spend</td></tr>
+    </tbody></table></div>
+   </div>
+  </div>
+
+  <h3>What didn't convert, and what it taught us</h3>
+  <div class="three">
+   <div class="panel"><b>No marketing budget</b>They wanted registrations but couldn't fund paid ads.</div>
+   <div class="panel"><b>In-house ads team</b>They already ran their own campaigns.</div>
+   <div class="panel"><b>"Organic first"</b>They'd try their own promotion for a month and come back later.</div>
+  </div>
+  <p style="margin-top:16px">Our marketing offer fits organisers <b>with a budget but without in-house ads expertise</b>. That became our core customer profile.</p>
+
+  <h3>Product decisions driven by organiser feedback</h3>
+  <div class="scroll"><table>
+   <thead><tr><th>What organisers needed</th><th>What we built</th></tr></thead>
+   <tbody>
+    <tr><td>To see how sales were going without asking us</td><td><b>Registration analytics</b> in the organiser dashboard</td></tr>
+    <tr><td>Every participant's details where they already work</td><td><b>Detailed WhatsApp updates</b> with each registration's data</td></tr>
+    <tr><td>To sign up clubs, corporate teams and groups at once</td><td><b>Bulk registration</b></td></tr>
+    <tr><td>To capture offline and on-the-spot sign-ups</td><td><b>Manual registration</b>, so everyone lands in one system</td></tr>
+   </tbody>
+  </table></div>
+  <p class="note">Results cover June to December 2026. Running events happen once a year, so repeat-organiser data will come as events return for their next edition.</p>
+ </div>
+</div></section>
+
+<section class="band highlight"><div class="wrap">
+ <div class="kicker">Highlight</div>
+ <h2>Siddaganga Half Marathon: 500 → 3,000 registrations in 20 days</h2>
+ <div class="split" role="img" aria-label="3,000 total registrations: 500 before, 2,000 from Meta Ads, about 500 from other channels">
+  <div style="width:16.7%;background:#5a5b62;color:#fff">500</div>
+  <div style="width:66.6%;background:var(--y);color:#121214">2,000 from Meta Ads</div>
+  <div style="width:16.7%;background:#e9e9e4;color:#121214">~500</div>
+ </div>
+ <div class="legend"><span><i style="background:#5a5b62"></i>Before campaign</span><span><i style="background:var(--y)"></i>From Meta Ads</span><span><i style="background:#e9e9e4"></i>Organic and word of mouth</span></div>
+ <div class="stats">
+  <div><div class="num">₹1.5L</div><span>ad spend</span></div>
+  <div><div class="num">~₹75</div><span>per registration</span></div>
+  <div><div class="num">6×</div><span>final turnout vs. start</span></div>
+ </div>
+ <details class="more"><summary><span class="s">See details</span><span class="h">Hide details</span></summary><div class="body" style="border-color:#3a3b40">
+  <p>With 20 days until registrations closed, the organisers were stuck at 500. They had invested heavily and signed sponsors, so a half-empty race was a real risk. We took over their Meta Ads and brought in 2,000 registrations at about ₹75 each; word of mouth added roughly 500 more.</p>
+  <a class="video" href="https://youtube.com/shorts/I1A55HG2YGg" target="_blank" rel="noopener"><span class="play"></span><span><b>Watch the organiser's testimonial</b><br><span style="opacity:.75;font-size:14px">YouTube · Siddaganga Half Marathon</span></span></a>
+ </div></details>
+</div></section>
+
+<section class="band case" id="challenge" style="background:var(--panel);border-bottom:1px solid var(--line)"><div class="wrap">
+ <div class="kicker">Case study 2 · B2C · Launched December 2025, now on version 2</div>
+ <h2>Consistency Challenge: an accountability partner on WhatsApp</h2>
+<div class="cover"><svg viewBox="0 0 1200 500" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Illustration: WhatsApp reminders on a phone beside a 50-day streak grid and a finisher medal">
+<rect width="1200" height="500" fill="#121214"/>
+<circle cx="230" cy="250" r="230" fill="#1b2a20"/>
+<rect x="132" y="40" width="244" height="440" rx="36" fill="#000" transform="translate(10 10)" opacity=".5"/>
+<rect x="122" y="30" width="244" height="440" rx="36" fill="#2a2b30"/>
+<rect x="134" y="44" width="220" height="412" rx="26" fill="#e7f6e9"/>
+<rect x="134" y="44" width="220" height="56" rx="26" fill="#1f8a52"/><rect x="134" y="74" width="220" height="26" fill="#1f8a52"/>
+<circle cx="164" cy="72" r="14" fill="#ffd23f"/><rect x="186" y="64" width="110" height="10" rx="5" fill="#d4f5c9"/>
+<rect x="150" y="120" width="180" height="58" rx="12" fill="#ffffff"/><rect x="164" y="136" width="140" height="9" rx="4.5" fill="#c9ccd2"/><rect x="164" y="153" width="100" height="9" rx="4.5" fill="#c9ccd2"/><rect x="150" y="196" width="150" height="58" rx="12" fill="#ffffff"/><rect x="164" y="212" width="110" height="9" rx="4.5" fill="#c9ccd2"/><rect x="164" y="229" width="70" height="9" rx="4.5" fill="#c9ccd2"/><rect x="190" y="272" width="120" height="58" rx="12" fill="#d4f5c9"/><rect x="204" y="288" width="80" height="9" rx="4.5" fill="#c9ccd2"/><rect x="204" y="305" width="40" height="9" rx="4.5" fill="#c9ccd2"/><rect x="150" y="348" width="170" height="58" rx="12" fill="#ffffff"/><rect x="164" y="364" width="130" height="9" rx="4.5" fill="#c9ccd2"/><rect x="164" y="381" width="90" height="9" rx="4.5" fill="#c9ccd2"/>
+<path d="M285 316 l6 6 l12 -12" fill="none" stroke="#1f8a52" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="470" y="96" width="44" height="44" rx="8" fill="#ffd23f"/><rect x="470" y="96" width="44" height="8" rx="4" fill="#ffe27a"/><rect x="524" y="96" width="44" height="44" rx="8" fill="#ffd23f"/><rect x="524" y="96" width="44" height="8" rx="4" fill="#ffe27a"/><rect x="578" y="96" width="44" height="44" rx="8" fill="#ffd23f"/><rect x="578" y="96" width="44" height="8" rx="4" fill="#ffe27a"/><rect x="632" y="96" width="44" height="44" rx="8" fill="#ffd23f"/><rect x="632" y="96" width="44" height="8" rx="4" fill="#ffe27a"/><rect x="686" y="96" width="44" height="44" rx="8" fill="#ffd23f"/><rect x="686" y="96" width="44" height="8" rx="4" fill="#ffe27a"/><rect x="740" y="96" width="44" height="44" rx="8" fill="#ffd23f"/><rect x="740" y="96" width="44" height="8" rx="4" fill="#ffe27a"/><rect x="794" y="96" width="44" height="44" rx="8" fill="#ffd23f"/><rect x="794" y="96" width="44" height="8" rx="4" fill="#ffe27a"/><rect x="848" y="96" width="44" height="44" rx="8" fill="#ffd23f"/><rect x="848" y="96" width="44" height="8" rx="4" fill="#ffe27a"/><rect x="902" y="96" width="44" height="44" rx="8" fill="#ffd23f"/><rect x="902" y="96" width="44" height="8" rx="4" fill="#ffe27a"/><rect x="956" y="96" width="44" height="44" rx="8" fill="#ffd23f"/><rect x="956" y="96" width="44" height="8" rx="4" fill="#ffe27a"/><rect x="470" y="150" width="44" height="44" rx="8" fill="#ffd23f"/><rect x="470" y="150" width="44" height="8" rx="4" fill="#ffe27a"/><rect x="524" y="150" width="44" height="44" rx="8" fill="#ffd23f"/><rect x="524" y="150" width="44" height="8" rx="4" fill="#ffe27a"/><rect x="578" y="150" width="44" height="44" rx="8" fill="#ffd23f"/><rect x="578" y="150" width="44" height="8" rx="4" fill="#ffe27a"/><rect x="632" y="150" width="44" height="44" rx="8" fill="#ffd23f"/><rect x="632" y="150" width="44" height="8" rx="4" fill="#ffe27a"/><rect x="686" y="150" width="44" height="44" rx="8" fill="#ffd23f"/><rect x="686" y="150" width="44" height="8" rx="4" fill="#ffe27a"/><rect x="740" y="150" width="44" height="44" rx="8" fill="#ffd23f"/><rect x="740" y="150" width="44" height="8" rx="4" fill="#ffe27a"/><rect x="794" y="150" width="44" height="44" rx="8" fill="#ffd23f"/><rect x="794" y="150" width="44" height="8" rx="4" fill="#ffe27a"/><rect x="848" y="150" width="44" height="44" rx="8" fill="#3a3b40"/><rect x="902" y="150" width="44" height="44" rx="8" fill="#3a3b40"/><rect x="956" y="150" width="44" height="44" rx="8" fill="#e63a1f"/><path d="M968 173 l7 7 l13 -14" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><rect x="470" y="204" width="44" height="44" rx="8" fill="#ffd23f"/><rect x="470" y="204" width="44" height="8" rx="4" fill="#ffe27a"/><rect x="524" y="204" width="44" height="44" rx="8" fill="#ffd23f"/><rect x="524" y="204" width="44" height="8" rx="4" fill="#ffe27a"/><rect x="578" y="204" width="44" height="44" rx="8" fill="#ffd23f"/><rect x="578" y="204" width="44" height="8" rx="4" fill="#ffe27a"/><rect x="632" y="204" width="44" height="44" rx="8" fill="#ffd23f"/><rect x="632" y="204" width="44" height="8" rx="4" fill="#ffe27a"/><rect x="686" y="204" width="44" height="44" rx="8" fill="#ffd23f"/><rect x="686" y="204" width="44" height="8" rx="4" fill="#ffe27a"/><rect x="740" y="204" width="44" height="44" rx="8" fill="#ffd23f"/><rect x="740" y="204" width="44" height="8" rx="4" fill="#ffe27a"/><rect x="794" y="204" width="44" height="44" rx="8" fill="#ffd23f"/><rect x="794" y="204" width="44" height="8" rx="4" fill="#ffe27a"/><rect x="848" y="204" width="44" height="44" rx="8" fill="#ffd23f"/><rect x="848" y="204" width="44" height="8" rx="4" fill="#ffe27a"/><rect x="902" y="204" width="44" height="44" rx="8" fill="#ffd23f"/><rect x="902" y="204" width="44" height="8" rx="4" fill="#ffe27a"/><rect x="956" y="204" width="44" height="44" rx="8" fill="#ffd23f"/><rect x="956" y="204" width="44" height="8" rx="4" fill="#ffe27a"/><rect x="470" y="258" width="44" height="44" rx="8" fill="#ffd23f"/><rect x="470" y="258" width="44" height="8" rx="4" fill="#ffe27a"/><rect x="524" y="258" width="44" height="44" rx="8" fill="#ffd23f"/><rect x="524" y="258" width="44" height="8" rx="4" fill="#ffe27a"/><rect x="578" y="258" width="44" height="44" rx="8" fill="#ffd23f"/><rect x="578" y="258" width="44" height="8" rx="4" fill="#ffe27a"/><rect x="632" y="258" width="44" height="44" rx="8" fill="#ffd23f"/><rect x="632" y="258" width="44" height="8" rx="4" fill="#ffe27a"/><rect x="686" y="258" width="44" height="44" rx="8" fill="#ffd23f"/><rect x="686" y="258" width="44" height="8" rx="4" fill="#ffe27a"/><rect x="740" y="258" width="44" height="44" rx="8" fill="#ffd23f"/><rect x="740" y="258" width="44" height="8" rx="4" fill="#ffe27a"/><rect x="794" y="258" width="44" height="44" rx="8" fill="#ffd23f"/><rect x="794" y="258" width="44" height="8" rx="4" fill="#ffe27a"/><rect x="848" y="258" width="44" height="44" rx="8" fill="#ffd23f"/><rect x="848" y="258" width="44" height="8" rx="4" fill="#ffe27a"/><rect x="902" y="258" width="44" height="44" rx="8" fill="#ffd23f"/><rect x="902" y="258" width="44" height="8" rx="4" fill="#ffe27a"/><rect x="956" y="258" width="44" height="44" rx="8" fill="#ffd23f"/><rect x="956" y="258" width="44" height="8" rx="4" fill="#ffe27a"/><rect x="470" y="312" width="44" height="44" rx="8" fill="#ffd23f"/><rect x="470" y="312" width="44" height="8" rx="4" fill="#ffe27a"/><rect x="524" y="312" width="44" height="44" rx="8" fill="#ffd23f"/><rect x="524" y="312" width="44" height="8" rx="4" fill="#ffe27a"/><rect x="579.5" y="313.5" width="41" height="41" rx="7" fill="none" stroke="#5a5b62" stroke-width="3"/><rect x="633.5" y="313.5" width="41" height="41" rx="7" fill="none" stroke="#5a5b62" stroke-width="3"/><rect x="687.5" y="313.5" width="41" height="41" rx="7" fill="none" stroke="#5a5b62" stroke-width="3"/><rect x="741.5" y="313.5" width="41" height="41" rx="7" fill="none" stroke="#5a5b62" stroke-width="3"/><rect x="795.5" y="313.5" width="41" height="41" rx="7" fill="none" stroke="#5a5b62" stroke-width="3"/><rect x="849.5" y="313.5" width="41" height="41" rx="7" fill="none" stroke="#5a5b62" stroke-width="3"/><rect x="903.5" y="313.5" width="41" height="41" rx="7" fill="none" stroke="#5a5b62" stroke-width="3"/><rect x="957.5" y="313.5" width="41" height="41" rx="7" fill="none" stroke="#5a5b62" stroke-width="3"/>
+<text x="470" y="408" font-family="Barlow Condensed, Impact, sans-serif" font-weight="600" font-size="26" fill="#f2f2ef">50 days · missed days, then recovery</text>
+<path d="M1072 40 L1100 150 L1128 40 Z" fill="#e63a1f"/><path d="M1100 40 L1128 40 L1112 150 Z" fill="#b82d17"/>
+<circle cx="1100" cy="200" r="64" fill="#ffd23f"/><circle cx="1100" cy="200" r="48" fill="none" stroke="#e0b52a" stroke-width="6"/>
+<path d="M1100 172 l9 19 21 3 -15 14 4 21 -19 -10 -19 10 4 -21 -15 -14 21 -3z" fill="#121214"/>
+<text x="1100" y="310" font-family="Barlow Condensed, Impact, sans-serif" font-weight="800" font-size="34" fill="#ffd23f" text-anchor="middle">80%</text>
+<text x="1100" y="338" font-family="Barlow Condensed, Impact, sans-serif" font-weight="600" font-size="22" fill="#f2f2ef" text-anchor="middle">earns the medal</text>
+</svg></div>
+ <p class="sum">Fitness apps record your activity but never follow up when you skip a day. I built a Strava-verified challenge that nudges people on WhatsApp every day and pulls them back after missed days.</p>
+ <div class="stats">
+  <div><div class="num">300+</div><span>active paying users</span></div>
+  <div><div class="num">80+</div><span>finished a challenge</span></div>
+  <div><div class="num">30+</div><span>rejoined for another</span></div>
+  <div><div class="num">50+</div><span>participants aged 60+</span></div>
+ </div>
+ <div class="row">
+  <a class="btn" href="https://consistency-challenge.bibevents.com/" target="_blank" rel="noopener">Visit the challenge ↗</a>
+  <details class="more"><summary><span class="s">See details</span><span class="h">Hide details</span></summary></details>
+ </div>
+ <div class="body" hidden data-for="cc">
+  <div class="grid2">
+   <div>
+    <h3>Who it's for</h3>
+    <ul class="flowlist">
+     <li><b>Beginners</b> just starting their fitness journey</li>
+     <li><b>Lapsed regulars:</b> runners and gym-goers who are active but inconsistent</li>
+     <li><b>Active seniors:</b> 50+ participants aged 60 and above who walk every day</li>
+    </ul>
+    <h3>The product</h3>
+    <ul class="flowlist">
+     <li><b>Strava-verified:</b> every activity is tracked on Strava, so progress is real</li>
+     <li><b>Daily stats</b> sent to each user on WhatsApp</li>
+     <li><b>Reminders</b> when the day's activity isn't logged yet</li>
+     <li><b>Recovery mode</b> after 2 missed days in a row</li>
+     <li><b>A medal</b> for completing 80% of the challenge days</li>
+    </ul>
+   </div>
+   <div class="phone" style="margin-top:36px" aria-label="Illustration of the WhatsApp accountability messages">
+    <div class="hd">BibEvents Consistency Challenge</div>
+    <div class="msg">Good morning! Day 14 of 50. You've been active 12 of 13 days so far. Keep the streak going 💪<span class="t">6:00 am</span></div>
+    <div class="msg">Reminder: no activity on Strava yet today. Even a 20-minute walk counts.<span class="t">6:30 pm</span></div>
+    <div class="msg">You've missed 2 days. Recovery mode is on: a short 15-minute session today gets you back on track.<span class="t">7:00 am</span></div>
+    <p class="note">Illustration of the message types, not real user data.</p>
+   </div>
+  </div>
+  <h3>Pricing</h3>
+  <div class="price">
+   <div><span class="num">₹499</span><span>21 days</span></div>
+   <div><span class="num">₹699</span><span>50 days</span></div>
+   <div><span class="num">₹899</span><span>100 days</span></div>
+  </div>
+  <p>Longer challenges cost only a little more, which nudges people toward building a lasting habit.</p>
+  <h3>Go-to-market</h3>
+  <div class="three">
+   <div class="panel"><b>Meta Ads</b>Digital reach to beginners and lapsed runners.</div>
+   <div class="panel"><b>Race expos</b>Stalls at events, plus pamphlets in every bib and T-shirt kit.</div>
+   <div class="panel"><b>Cross-sell</b>Shown on the BibEvents thank-you page, right after a runner registers for a race.</div>
+  </div>
+ </div>
+
+ <div style="margin-top:48px;padding-top:36px;border-top:1px solid var(--line)">
+ <div class="kicker">How the two products fit together</div>
+ <h2>A flywheel, not two separate products</h2>
+ <div class="loop">
+  <div><b>Register</b>Runners sign up for races on BibEvents</div>
+  <div><b>Cross-sell</b>The thank-you page offers the Consistency Challenge</div>
+  <div><b>Stay active</b>Daily accountability keeps runners training</div>
+  <div><b>Race again</b>Active runners sign up for more events on BibEvents</div>
+ </div>
+</div>
+</div></section>
+
+<section class="band" id="testimonials" style="border-top:1px solid var(--line)"><div class="wrap">
+ <div class="kicker">In their words</div>
+ <h2>Testimonials</h2>
+ <div class="tests">
+  <a class="video" href="https://youtube.com/shorts/I1A55HG2YGg" target="_blank" rel="noopener"><span class="play"></span><span><b>Siddaganga Half Marathon organiser</b><br><span style="color:var(--mute);font-size:14px">YouTube Short</span></span></a>
+  <a class="video" href="https://youtube.com/shorts/XdRQFtil1Jc" target="_blank" rel="noopener"><span class="play"></span><span><b>Consistency Challenge participant 1</b><br><span style="color:var(--mute);font-size:14px">YouTube Short</span></span></a>
+  <a class="video" href="https://youtube.com/shorts/ELdVRo_YNtY" target="_blank" rel="noopener"><span class="play"></span><span><b>Consistency Challenge participant 2</b><br><span style="color:var(--mute);font-size:14px">YouTube Short</span></span></a>
+  <a class="video" href="https://youtube.com/shorts/Xoj9cBHzlfs" target="_blank" rel="noopener"><span class="play"></span><span><b>Consistency Challenge participant 3</b><br><span style="color:var(--mute);font-size:14px">YouTube Short</span></span></a>
+ </div>
+</div></section>
+
+<section class="band case" id="ads" style="border-top:1px solid var(--line)"><div class="wrap">
+ <div class="kicker">Case study 3 · Performance marketing · 2022 to 2026</div>
+ <h2>Meta Ads for luxury hospitality and D2C brands</h2>
+<div class="cover"><svg viewBox="0 0 1200 500" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Illustration: a restaurant reservation card beside a falling cost-per-reservation line">
+<rect width="1200" height="500" fill="#e63a1f"/>
+<circle cx="250" cy="520" r="260" fill="#cf3119"/>
+<rect x="134" y="84" width="420" height="350" rx="18" fill="#121214"/>
+<rect x="120" y="70" width="420" height="350" rx="18" fill="#ffffff"/>
+<rect x="120" y="70" width="420" height="80" rx="18" fill="#121214"/><rect x="120" y="120" width="420" height="30" fill="#121214"/>
+<text x="150" y="122" font-family="Barlow Condensed, Impact, sans-serif" font-weight="800" font-size="34" fill="#ffd23f">Table reserved</text>
+<circle cx="500" cy="110" r="20" fill="#ffd23f"/><path d="M490 110 l7 7 l13 -14" fill="none" stroke="#121214" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<g font-family="Barlow Condensed, Impact, sans-serif" font-weight="600" font-size="22" fill="#55565c"><text x="150" y="196">Date</text><text x="150" y="246">Time</text><text x="150" y="296">Guests</text></g>
+<rect x="290" y="180" width="200" height="12" rx="6" fill="#e3e3e0"/><rect x="290" y="230" width="120" height="12" rx="6" fill="#e3e3e0"/><rect x="290" y="280" width="60" height="12" rx="6" fill="#e3e3e0"/>
+<rect x="150" y="334" width="360" height="56" rx="10" fill="#e63a1f"/><text x="330" y="370" font-family="Barlow Condensed, Impact, sans-serif" font-weight="800" font-size="26" fill="#fff" text-anchor="middle">Book a table</text>
+<rect x="680" y="70" width="470" height="350" rx="18" fill="#ffd23f"/>
+<path d="M700 116 L748 142 L796 133 L843 185 L891 198 L939 236 L987 228 L1034 271 L1082 288 L1130 305" fill="none" stroke="#121214" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="700" cy="116" r="7" fill="#121214" stroke="#ffd23f" stroke-width="3"/><circle cx="748" cy="142" r="7" fill="#121214" stroke="#ffd23f" stroke-width="3"/><circle cx="796" cy="133" r="7" fill="#121214" stroke="#ffd23f" stroke-width="3"/><circle cx="843" cy="185" r="7" fill="#121214" stroke="#ffd23f" stroke-width="3"/><circle cx="891" cy="198" r="7" fill="#121214" stroke="#ffd23f" stroke-width="3"/><circle cx="939" cy="236" r="7" fill="#121214" stroke="#ffd23f" stroke-width="3"/><circle cx="987" cy="228" r="7" fill="#121214" stroke="#ffd23f" stroke-width="3"/><circle cx="1034" cy="271" r="7" fill="#121214" stroke="#ffd23f" stroke-width="3"/><circle cx="1082" cy="288" r="7" fill="#121214" stroke="#ffd23f" stroke-width="3"/><circle cx="1130" cy="305" r="7" fill="#121214" stroke="#ffd23f" stroke-width="3"/>
+<text x="700" y="455" font-family="Barlow Condensed, Impact, sans-serif" font-weight="600" font-size="24" fill="#fff">Cost per reservation, month by month</text>
+</svg></div>
+ <p class="sum">I ran Meta Ads end-to-end for premium restaurant brands in Dubai and London, and for 15+ D2C, B2B and healthcare clients in India. The common thread: structured processes, steady optimisation and automation, not one-off fixes.</p>
+ <div class="stats">
+  <div><div class="num">18,333</div><span>reservations for a UK group in 4 months</span></div>
+  <div><div class="num">2×</div><span>bookings year on year, London brand</span></div>
+  <div><div class="num">−60%</div><span>cost per booking, same brand</span></div>
+  <div><div class="num">₹50L+</div><span>revenue from ₹2L ad spend</span></div>
+ </div>
+ <div class="row">
+  <details class="more"><summary><span class="s">See details</span><span class="h">Hide details</span></summary></details>
+ </div>
+ <div class="body" hidden>
+  <p class="note" style="margin-top:14px">Hospitality campaigns were managed through Four Leaves Digital (May 2025 to Sept 2026). Brand names are withheld in the case studies below. Brands I worked on include CLAP Dubai and London, KIRA Dubai, Tattu Dubai, UBA London and Raspoutine Dubai.</p>
+
+  <div class="grid2">
+   <div>
+    <h3>Premium restaurant brand, Dubai</h3>
+    <p>Over 10 months the monthly cost per reservation fell from <b>AED 256 to AED 89</b>, while monthly reservations grew from 20 to 130+. The work: audience refinement, creative testing and steady budget optimisation.</p>
+    <div class="stats" style="margin-top:14px">
+     <div><div class="num">1,147</div><span>reservations</span></div>
+     <div><div class="num">AED 124K</div><span>ad spend managed</span></div>
+    </div>
+    <p style="margin-top:18px">A separate <b>lunch campaign</b> targeted lunchtime diners on their own. Its cost per reservation fell from AED 199 to AED 89 over the same period, across 290 reservations.</p>
+   </div>
+   <div class="panel" style="margin-top:36px">
+    <b>Cost per reservation by month (AED)</b>
+    <div class="bars"><div class="br"><span>Jun 25</span><div><i style="width:46.6%"></i></div><b>AED 256</b></div><div class="br"><span>Jul</span><div><i style="width:100.0%"></i></div><b>AED 549</b></div><div class="br"><span>Aug</span><div><i style="width:15.8%"></i></div><b>AED 87</b></div><div class="br"><span>Sep</span><div><i style="width:17.9%"></i></div><b>AED 98</b></div><div class="br"><span>Oct</span><div><i style="width:17.6%"></i></div><b>AED 97</b></div><div class="br"><span>Nov</span><div><i style="width:19.3%"></i></div><b>AED 106</b></div><div class="br"><span>Dec</span><div><i style="width:20.8%"></i></div><b>AED 114</b></div><div class="br"><span>Jan 26</span><div><i style="width:20.9%"></i></div><b>AED 115</b></div><div class="br"><span>Feb</span><div><i style="width:13.8%"></i></div><b>AED 76</b></div><div class="br"><span>Mar</span><div><i style="width:16.1%"></i></div><b>AED 89</b></div></div>
+    <p class="note">Source: Meta Ads Manager, June 2025 to March 2026.</p>
+   </div>
+  </div>
+
+  <div class="grid2">
+   <div>
+    <h3>Hospitality group: 4 brands, 60+ restaurants, 20+ UK locations</h3>
+    <p>Ran Meta Ads for four brands under one ad account: a separate campaign per brand, monthly performance reviews, and consistent creative and messaging across every location.</p>
+    <div class="stats" style="margin-top:14px">
+     <div><div class="num">£254K</div><span>ad spend in 4 months</span></div>
+     <div><div class="num">18,333</div><span>OpenTable reservations</span></div>
+     <div><div class="num">£13.83</div><span>average cost per reservation</span></div>
+    </div>
+   </div>
+   <div>
+    <h3>Premium restaurant brand, London</h3>
+    <p>A year-on-year comparison of the same period. With continuous audience refinement, creative testing and a campaign restructure, bookings doubled while spend fell.</p>
+    <div class="scroll"><table>
+     <thead><tr><th></th><th style="text-align:right">Last year</th><th style="text-align:right">This year</th><th style="text-align:right">Change</th></tr></thead>
+     <tbody>
+      <tr><td>Ad spend</td><td style="text-align:right">£7,093</td><td style="text-align:right">£5,718</td><td style="text-align:right">−19%</td></tr>
+      <tr><td>Completed bookings</td><td style="text-align:right">116</td><td style="text-align:right">231</td><td class="yes" style="text-align:right">+99%</td></tr>
+      <tr><td>Cost per booking</td><td style="text-align:right">£61.15</td><td style="text-align:right">£24.75</td><td class="yes" style="text-align:right">−60%</td></tr>
+     </tbody>
+    </table></div>
+   </div>
+  </div>
+
+  <h3>Automations I built: Meta Graph API + Google Apps Script</h3>
+  <div class="grid2" style="gap:18px">
+   <div class="panel"><b>Ad quality checker</b><p>Pulls every live ad across all accounts and compares its caption, URL and CTA against the approved media plan, flagging each mismatch in red.</p><p class="tl"><span>Before: 1–1.5 hours per check</span><span>After: a few minutes</span></p></div>
+   <div class="panel"><b>Monthly report automation</b><p>Pulls this month vs last month for every ad account in one run, laid out in a sheet ready for the client report.</p><p class="tl"><span>Before: up to 2 hours</span><span>After: about 5 minutes</span></p></div>
+  </div>
+
+  <h3>Before the agency</h3>
+  <div class="three">
+   <div class="panel"><b>Freelance performance marketer</b>2023 to 2025. 15+ D2C, eCommerce, B2B and healthcare clients, at a steady 3x+ ROAS on Meta and Google Ads. One IT services client earned ₹50L+ in revenue from ₹2L in ad spend.</div>
+   <div class="panel"><b>Agency founder</b>Ran a small digital marketing agency with a team of two: client acquisition, delivery and account management for D2C and healthcare brands.</div>
+   <div class="panel"><b>Content and SEO, PaisaWapas</b>2022 to 2023. Tripled website traffic through on-page and off-page SEO, with several target keywords ranking on page 1.</div>
+  </div>
+ </div>
+</div></section>
+
+
+
+
+
+
+<footer class="band" id="contact"><div class="wrap">
+ <div>
+  <h2>Let's talk</h2>
+  <p>Open to product marketing roles. Based in Bengaluru.</p>
+ </div>
+ <div>
+  <p>Email: <a href="mailto:bvsuhasbvsuvi@gmail.com">bvsuhasbvsuvi@gmail.com</a></p>
+  <p>Phone: +91 70190 51967</p>
+  <p>LinkedIn: <a href="https://www.linkedin.com/in/suhas-bv-11369b15a/" target="_blank" rel="noopener">linkedin.com/in/suhas-bv-11369b15a</a></p>
+  <p>Running content: <a href="https://www.instagram.com/ka06_runner/" target="_blank" rel="noopener">@ka06_runner</a></p>
+ </div>
+</div></footer>
+<script>
+{
+ /* "See details" buttons that sit in a row with a link control a body placed after the row */
+ for (const row of document.querySelectorAll('.case .row')) {
+  const d = row.querySelector('details.more');
+  const body = row.nextElementSibling;
+  if (!d || !body) continue;
+  d.addEventListener('toggle', () => {
+   body.hidden = !d.open;
+   if (d.open) { body.style.animation = 'none'; body.offsetHeight; body.style.animation = ''; }
+  });
+ }
+}
+</script>
+</body>
+</html>
